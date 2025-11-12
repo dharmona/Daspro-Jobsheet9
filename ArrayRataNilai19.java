@@ -3,17 +3,33 @@ import java.util.Scanner;
 public class ArrayRataNilai19 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        int nilaiMhs[] = new int[10];
-        double total = 0, rata2;
 
-        for (int i = 0; i < nilaiMhs.length; i++) {
-            System.out.print("Masukkan nilai mahasiswa ke-" + (i + 1) + ": ");
+        System.out.print("Masukkan jumlah mahasiswa : ");
+        int jumlah = sc.nextInt();
+
+        int[] nilaiMhs = new int[jumlah];
+        double totalLulus = 0, totalTidakLulus = 0;
+        int countLulus = 0, countTidakLulus = 0;
+
+        for (int i = 0; i < jumlah; i++) {
+            System.out.print("Masukkan nilai mahasiswa ke-" + (i + 1) + " : ");
             nilaiMhs[i] = sc.nextInt();
-            total += nilaiMhs[i];
+
+            if (nilaiMhs[i] > 70) {
+                totalLulus += nilaiMhs[i];
+                countLulus++;
+            } else {
+                totalTidakLulus += nilaiMhs[i];
+                countTidakLulus++;
+            }
         }
 
-        rata2 = total / nilaiMhs.length;
-        System.out.println("\nRata-rata nilai mahasiswa: " + rata2);
+        double rataLulus = countLulus > 0 ? totalLulus / countLulus : 0;
+        double rataTidakLulus = countTidakLulus > 0 ? totalTidakLulus / countTidakLulus : 0;
+
+        System.out.println("Rata-rata nilai lulus = " + rataLulus);
+        System.out.println("Rata-rata nilai tidak lulus = " + rataTidakLulus);
+
         sc.close();
     }
 }
