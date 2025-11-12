@@ -11,7 +11,11 @@ public class ArrayNilai19 {
         }
 
         for (int i = 0; i < 10; i++) {
-            System.out.println("Nilai akhir ke-" + i + " sadalah " + nilai[i]);
+            if (nilai[i] > 70) {
+                System.out.println("Nilai ke-" + i + " = " + nilai[i] + " (Lulus)");
+            } else {
+                System.out.println("Nilai ke-" + i + " = " + nilai[i] + " (Tidak Lulus)");
+            }
         }
 
         sc.close();
